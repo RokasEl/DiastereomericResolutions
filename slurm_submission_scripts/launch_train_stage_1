@@ -1,0 +1,73 @@
+#!/bin/bash
+#SBATCH -J train_model_array
+#SBATCH -A LEE-SL3-GPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=06:00:00
+#SBATCH --mail-type END
+#SBATCH --mail-type FAIL
+#SBATCH --output=train_model_array_%A_%a.log
+#SBATCH -p ampere
+#SBATCH --array=0-19 
+
+# Load libraries
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+# Python
+source ~/.bashrc
+micromamba activate mace-openmm
+
+# --- Script to launch multiple training jobs as array ---
+
+# Define the parameters to iterate over
+seed_offset=3 # For running more seeds, when some had already been run
+data_indices=(0 1 2 3 4)
+seeds=(42 43 44 45 46)
+model_tasks=("regression" "classification")
+
+# Constant parameters
+pretrained_compressor_path="./TrainedModelsNew/trained_ae.torch"
+base_save_path="./TrainedModelsNew/Direct"
+num_epochs=1000
+
+# Calculate indices based on SLURM_ARRAY_TASK_ID
+task_id=$SLURM_ARRAY_TASK_ID
+num_seeds=${#seeds[@]}
+num_tasks=${#model_tasks[@]}
+jobs_per_data_index=$(((num_seeds - seed_offset) * num_tasks))
+
+data_index_index=$((task_id / jobs_per_data_index))
+remaining_index=$((task_id % jobs_per_data_index))
+seed_index=$((remaining_index / num_tasks + seed_offset))
+model_task_index=$((remaining_index % num_tasks))
+
+data_index=${data_indices[$data_index_index]}
+seed=${seeds[$seed_index]}
+model_task=${model_tasks[$model_task_index]}
+
+# Construct job-specific names and paths
+job_name="train_${data_index}_seed_${seed_index}"
+data_path="./Data/RetrospectiveScaffoldSplit/train_${data_index}_all.csv"
+save_path="${base_save_path}/${model_task}"
+
+# Construct the python command
+command="python -m DiastereomericResolutions.train_model \
+  ${data_path} \
+  ${save_path} \
+  --job-name ${job_name} \
+  --pretrained-compressor-path ${pretrained_compressor_path} \
+  --model-task ${model_task} \
+  --num-epochs ${num_epochs} \
+  --use-best-weights \
+  --random-seed ${seed}"
+
+# Print the command to log (optional, but helpful for debugging)
+echo "Running job (Array Task ID: $SLURM_ARRAY_TASK_ID): ${job_name}"
+echo "Command: ${command}"
+
+${command}
+
+echo "Job (Array Task ID: $SLURM_ARRAY_TASK_ID) ${job_name} finished."

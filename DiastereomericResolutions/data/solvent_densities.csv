@@ -1,0 +1,38 @@
+,name,smiles,density/gcm3,source
+0,2-BuOH,CCC(C)O,0.80737,"Journal of Chemical and Engineering Data, 2020, vol. 65, # 4, p. 1679 - 1694"
+1,2-MeTHF,CC1CCCO1,0.854,"Organic Process Research and Development, 2007, vol. 11, # 1, p. 156 - 159]"
+2,"2,2,2-trifluoroethanol",OCC(F)(F)F,1.3824,"Journal of Chemical and Engineering Data, 2008, vol. 53, # 5, p. 1146 - 1150"
+3,4-MeTHP,CC1CCOCC1,0.8654,"Chemistry of Heterocyclic Compounds, 1987, vol. 23, # 1, p. 28 - 29"
+4,Acetone,CC(C)=O,0.7845,https://organicchemistrydata.org/solvents/
+5,Allylalcohol,C=CCO,0.854,CRCHandbook
+6,Anisole,COc1ccccc1,0.994,CRCHandbook
+7,Benzonitrile,N#Cc1ccccc1,1.0093,CRCHandbook
+8,BnOH,OCc1ccccc1,1.0419,CRCHandbook
+9,CPME,COC1CCCC1,0.86013,"Journal of Chemical and Engineering Data, 2018, vol. 63, # 9, p. 3338 - 3344"
+10,DCE,ClCCCl,1.25289,"Journal of Chemical and Engineering Data, 2011, vol. 56, # 4, p. 1629 – 1657"
+11,DCM,ClCCl,1.326,https://organicchemistrydata.org/solvents/
+12,Dioxane,C1COCCO1,1.033,https://organicchemistrydata.org/solvents/
+13,DIPE,CC(C)OC(C)C,0.723737,"Journal of Molecular Liquids, 2019, vol. 275, p. 364 - 377"
+14,DMAc,CC(=O)N(C)C,0.94092,"Journal of Chemical and Engineering Data, 2014, vol. 59, # 4, p. 1225 - 1231"
+15,DME,COCCOC,0.8637,https://organicchemistrydata.org/solvents/
+16,DMF,CN(C)C=O,0.9445,https://organicchemistrydata.org/solvents/
+17,DMSO,CS(C)=O,1.092,https://organicchemistrydata.org/solvents/
+18,EtCN,CCC#N,0.7778,"Bulletin of the Chemical Society of Japan, 2009, vol. 82, # 11, p. 1347 - 1366"
+19,EtOAc,CCOC(C)=O,0.895,https://organicchemistrydata.org/solvents/
+20,EtOH,CCO,0.789,https://organicchemistrydata.org/solvents/
+21,IPA,CC(C)O,0.785,https://organicchemistrydata.org/solvents/
+22,iPrOAc,CC(=O)OC(C)C,0.87205,"Journal of Chemical and Engineering Data, 2008, vol. 53, # 5, p. 1186 - 1191"
+23,MeCN,CC#N,0.782143,"Journal of Chemical and Engineering Data, 2011, vol. 56, # 2, p. 240 - 250"
+24,MEK,CCC(C)=O,0.804965,"Journal of Chemical and Engineering Data, 2014, vol. 59, # 12, p. 4118 - 4132"
+25,MeOH,CO,0.791,https://organicchemistrydata.org/solvents/
+26,nBuOH,CCCCO,0.8095,https://organicchemistrydata.org/solvents/
+27,NMP,CN1CCCC1=O,1.033,https://organicchemistrydata.org/solvents/
+28,PrCN,CCCC#N,0.7911,"Journal of Chemical and Engineering Data, 2017, vol. 62, # 1, p. 376 - 390"
+29,T-AmOH,CCC(C)(C)O,0.8094,"Journal of Molecular Liquids, 2016, vol. 219, p. 795 - 800"
+30,TAME,CCC(C)(C)OC,0.7706,"Journal of Molecular Liquids, 2018, vol. 252, p. 475 - 487"
+31,tBME,COC(C)(C)C,0.741,https://organicchemistrydata.org/solvents/
+32,THF,C1CCOC1,0.8833,https://organicchemistrydata.org/solvents/
+33,Toluene,Cc1ccccc1,0.867,https://organicchemistrydata.org/solvents/
+34,Water,O,0.998,https://organicchemistrydata.org/solvents/
+35,n-BuOH,CCCCO,0.8095,https://organicchemistrydata.org/solvents/
+29,tAmOH,CCC(C)(C)O,0.8094,"Journal of Molecular Liquids, 2016, vol. 219, p. 795 - 800"

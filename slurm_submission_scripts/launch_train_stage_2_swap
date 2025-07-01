@@ -1,0 +1,90 @@
+#!/bin/bash
+#SBATCH -J train_model_array_finetune
+#SBATCH -A LEE-SL3-GPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=06:00:00
+#SBATCH --mail-type END
+#SBATCH --mail-type FAIL
+#SBATCH --output=train_model_array_finetune_%A_%a.log
+#SBATCH -p ampere
+#SBATCH --array=0-19  
+
+# Load libraries
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+# Python
+source ~/.bashrc
+micromamba activate mace-openmm
+
+# --- Script to launch multiple finetuning jobs as array ---
+
+# Define the parameters to iterate over
+seed_offset=3 # For running more seeds, when some had already been run
+data_indices=(0 1 2 3 4)
+seeds=(42 43 44 45 46)
+model_tasks=("regression" "classification")
+
+# Constant parameters
+pretrained_compressor_path="./TrainedModelsNew/trained_ae.torch"
+base_save_path="./TrainedModelsNew/FineTuning" # Changed to FineTuning folder
+pretrained_base_path="./TrainedModelsNew/Direct" # Base path for pretrained models
+num_epochs=1000
+
+# Calculate indices based on SLURM_ARRAY_TASK_ID
+task_id=$SLURM_ARRAY_TASK_ID
+num_seeds=${#seeds[@]}
+num_tasks=${#model_tasks[@]}
+jobs_per_data_index=$(((num_seeds - seed_offset) * num_tasks))
+
+data_index_index=$((task_id / jobs_per_data_index))
+remaining_index=$((task_id % jobs_per_data_index))
+seed_index=$((remaining_index / num_tasks + seed_offset))
+model_task_index=$((remaining_index % num_tasks))
+
+data_index=${data_indices[$data_index_index]}
+seed=${seeds[$seed_index]}
+model_task=${model_tasks[$model_task_index]}
+
+# Determine the task to finetune FROM
+if [[ "$model_task" == "regression" ]]; then
+  pretrained_model_task="classification"
+elif [[ "$model_task" == "classification" ]]; then
+  pretrained_model_task="regression"
+else
+  echo "Error: Unknown model_task: $model_task"
+  exit 1
+fi
+
+# Construct job-specific names and paths
+job_name="train_${data_index}_seed_${seed_index}"
+data_path="./Data/RetrospectiveScaffoldSplit/train_${data_index}.csv"
+save_path="${base_save_path}/${model_task}_from_${pretrained_model_task}" 
+
+# Construct path to pretrained model from the *opposite* task
+pretrained_model_path="${pretrained_base_path}/${pretrained_model_task}/${job_name}.torch" # Using pretrained_model_task
+
+# Construct the python command
+command="python -m DiastereomericResolutions.train_model \
+  ${data_path} \
+  ${save_path} \
+  --job-name ${job_name} \
+  --pretrained-compressor-path ${pretrained_compressor_path} \
+  --model-task ${model_task} \
+  --num-epochs ${num_epochs} \
+  --use-best-weights \
+  --random-seed ${seed} \
+  --finetune-path ${pretrained_model_path}"
+
+# Print the command to log (optional, but helpful for debugging)
+echo "Running job (Array Task ID: $SLURM_ARRAY_TASK_ID): ${job_name}"
+echo "Command: ${command}"
+
+${command}
+
+echo "Job (Array Task ID: $SLURM_ARRAY_TASK_ID) ${job_name} finished."
+
+    

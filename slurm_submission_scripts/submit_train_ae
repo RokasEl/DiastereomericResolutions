@@ -1,0 +1,27 @@
+#!/bin/bash
+
+#SBATCH -J train_ae
+#SBATCH -A LEE-SL3-GPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=06:00:00
+#SBATCH --mail-type END
+#SBATCH --mail-type FAIL
+#SBATCH --output=R-%x_slurm.log
+#SBATCH -p ampere
+
+# Load libraries
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+# Config
+# Python
+source ~/.bashrc
+micromamba activate mace-openmm
+python -m DiastereomericResolutions.train_ae_network --save-path ./TrainedModelsNew/ \
+    --job-name trained_ae \
+    --epochs 1000 \
+    --use-cached-representations \
+    --patience 50

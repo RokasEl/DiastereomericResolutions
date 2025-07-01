@@ -1,0 +1,26 @@
+#!/bin/bash
+
+#SBATCH -J gen_reps
+#SBATCH -A LEE-SL3-CPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=64
+#SBATCH --time=01:00:00
+#SBATCH --mail-type END
+#SBATCH --mail-type FAIL
+#SBATCH --output=R-%x_slurm.log
+#SBATCH -p icelake
+#SBATCH --qos=intr
+
+# Load libraries
+. /etc/profile.d/modules.sh
+module purge
+# module load rhel8/default-amp
+# nvidia-mps-control -d
+
+# Config
+num_workers=8
+# Python
+source ~/.bashrc
+micromamba activate mace-openmm
+export OMP_NUM_THREADS=8
+python run_reps.py run-needed-rep --jobs $num_workers 

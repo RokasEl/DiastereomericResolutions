@@ -1,0 +1,27 @@
+#!/bin/bash
+
+#SBATCH -J gen_snapshots
+#SBATCH -A LEE-SL3-GPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:00:00
+#SBATCH --mail-type END
+#SBATCH --mail-type FAIL
+#SBATCH --output=R-%x_slurm.log
+#SBATCH -p ampere
+#SBATCH --array=0-5
+
+# Load libraries
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+nvidia-mps-control -d
+
+# Config
+num_workers=16
+# Python
+source ~/.bashrc
+micromamba activate mace-openmm
+export OPENMM_CPU_THREADS=8
+python run_md.py run-needed-md --jobs $num_workers --omm-num-threads 8

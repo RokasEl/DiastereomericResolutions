@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "DiastereomericResolutions"
+version = "1.1"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    {name = "Rokas Elijošius", email = "re344@cam.ac.uk"}
+]
+
+[tool.ruff]
+lint.select = ["I", "UP", "F", "E", "W", "C90", "B", "A", "RUF"]
+lint.ignore = ["E501", "B008", "E731", "C901"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402", "F841"]
+
+[project.scripts]
+diastereomeric_resolutions = "DiastereomericResolutions.cli:app"
+
+[tool.hatch.build.targets.sdist]
+ignore-vcs = true
+ignore-gitignore = true
+
+include = [
+    "DiastereomericResolutions",
+    "DiastereomericResolutions/data",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"DiastereomericResolutions/data/solvent_densities.csv" = "DiastereomericResolutions/data/solvent_densities.csv"
