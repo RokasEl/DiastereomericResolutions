@@ -12,7 +12,7 @@
 
 ## About
 
-Repository for training the models described in the paper [Predictive design of crystallographic chiral separation](Link).
+Repository for training the models described in the paper [Predictive design of crystallographic chiral separation](https://www.nature.com/articles/s41467-025-62825-4).
 
 ## Installation
 
@@ -101,4 +101,27 @@ python -m DiastereomericResolutions.train_model \
 
 See the `./slurm_submission_scripts` folder for the scripts used to train the models on a cluster.
 
-Once the models, have been trained, you can use the ```JupyterNotebooks/02_RunningPredictionsRetrospectiveExperiment.ipynb``` notebook to reproduce the retrospective results. You can also download the pre-trained model weights from [here](Link).
+Once the models, have been trained, you can use the ```JupyterNotebooks/02_RunningPredictionsRetrospectiveExperiment.ipynb``` notebook to reproduce the retrospective results. You can also download the pre-trained model weights from [here](https://datadryad.org/dataset/doi:10.5061/dryad.d2547d89c).
+
+## Cite
+If you found this code useful, please cite the associated article:
+
+```
+@article{elijosius_predictive_2025,
+	title = {Predictive design of crystallographic chiral separation},
+	volume = {16},
+	issn = {2041-1723},
+	url = {https://www.nature.com/articles/s41467-025-62825-4},
+	doi = {10.1038/s41467-025-62825-4},
+	language = {en},
+	number = {1},
+	urldate = {2025-08-27},
+	journal = {Nature Communications},
+	author = {Elijošius, Rokas and King-Smith, Emma and Faber, Felix A. and Bernier, Louise and Berritt, Simon and Farrell, William P. and Hou, Xinjun and Klug-McLeod, Jacquelyn L. and Mustakis, Jason and Sach, Neal W. and Yang, Qingyi and Howard, Roger M. and Lee, Alpha A.},
+	month = aug,
+	year = {2025},
+	note = {Publisher: Nature Publishing Group},
+	keywords = {Chemical engineering, Cheminformatics, Process chemistry},
+	pages = {7977},
+}
+```
